@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id" data-theme="dark" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KGS Spatial | Pemetaan Presisi & Konservasi Hutan</title>
-    <meta name="description" content="KGS Spatial - Layanan pemetaan GIS, analisis spasial, WebGIS, remote sensing, dan konservasi hutan (NKT/HCV & SKT/HCS).">
+    <meta name="description" content="KGS Spatial - Layanan pemetaan GIS, analisis spasial, WebGIS, remote sensing, E-Book GIS, dan konservasi hutan (NKT/HCV & SKT/HCS).">
     
     <!-- Google Fonts: Plus Jakarta Sans & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,11 +23,11 @@
                     },
                     colors: {
                         forest: {
-                            950: '#09170f',
-                            900: '#0d2818',
-                            800: '#133822',
-                            700: '#1b4d30',
-                            600: '#24663f',
+                            950: '#06120b',
+                            900: '#0a1c12',
+                            800: '#102c1c',
+                            700: '#18422a',
+                            600: '#225c3b',
                         },
                         emerald: {
                             400: '#34d399',
@@ -41,105 +41,330 @@
     </script>
 
     <style>
+        /* ==================== THEME CSS VARIABLES ==================== */
+        :root,
+        [data-theme="dark"] {
+            --bg-primary: #06120b;
+            --bg-secondary: #0a1c12;
+            --bg-surface: rgba(16, 44, 28, 0.55);
+            --bg-card: rgba(13, 36, 23, 0.78);
+            --bg-card-solid: #0c2216;
+            --bg-input: rgba(6, 18, 11, 0.85);
+            --nav-bg: rgba(6, 18, 11, 0.78);
+            --text-heading: #f8fafc;
+            --text-body: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border-subtle: rgba(255, 255, 255, 0.1);
+            --border-accent: rgba(52, 211, 153, 0.35);
+            --accent: #34d399;
+            --accent-strong: #10b981;
+            --accent-soft: rgba(16, 185, 129, 0.14);
+            --shadow-card: 0 24px 48px -16px rgba(0, 0, 0, 0.55);
+            --topo-opacity: 0.08;
+            --grid-color: rgba(52, 211, 153, 0.055);
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #f4f8f5;
+            --bg-secondary: #eaf2ec;
+            --bg-surface: rgba(255, 255, 255, 0.85);
+            --bg-card: #ffffff;
+            --bg-card-solid: #ffffff;
+            --bg-input: #f8faf9;
+            --nav-bg: rgba(244, 248, 245, 0.86);
+            --text-heading: #0d2818;
+            --text-body: #334155;
+            --text-muted: #64748b;
+            --border-subtle: rgba(13, 40, 24, 0.11);
+            --border-accent: rgba(5, 150, 105, 0.35);
+            --accent: #059669;
+            --accent-strong: #047857;
+            --accent-soft: rgba(5, 150, 105, 0.1);
+            --shadow-card: 0 18px 40px -15px rgba(13, 40, 24, 0.12);
+            --topo-opacity: 0.05;
+            --grid-color: rgba(13, 40, 24, 0.045);
+        }
+
+        /* Smooth theme transitions */
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-body);
+            transition: background-color 0.45s ease, color 0.45s ease;
+        }
+
+        .theme-surface {
+            background-color: var(--bg-secondary);
+            transition: background-color 0.45s ease, border-color 0.45s ease;
+        }
+
+        .theme-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-card);
+            transition: background-color 0.45s ease, border-color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .theme-card-hover:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-accent);
+        }
+
+        .theme-heading {
+            color: var(--text-heading);
+            transition: color 0.45s ease;
+        }
+
+        .theme-body {
+            color: var(--text-body);
+            transition: color 0.45s ease;
+        }
+
+        .theme-muted {
+            color: var(--text-muted);
+            transition: color 0.45s ease;
+        }
+
+        .theme-nav {
+            background-color: var(--nav-bg);
+            border-bottom: 1px solid var(--border-subtle);
+            transition: background-color 0.45s ease, border-color 0.45s ease;
+        }
+
+        .theme-input {
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-heading);
+            transition: background-color 0.35s ease, border-color 0.25s ease, color 0.35s ease;
+        }
+        .theme-input:focus {
+            outline: none;
+            border-color: #10b981;
+        }
+
         /* Background Pola Garis Kontur Topografi Halus */
         .topo-bg {
-            background-image: url("data:image/svg+xml,%3Csvg width='400' height='400' viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2322c55e' stroke-opacity='0.08' stroke-width='1.2'%3E%3Cpath d='M-20,60 C60,20 140,120 220,80 C300,40 360,90 420,50'/%3E%3Cpath d='M-20,100 C80,60 150,170 240,115 C320,70 370,130 420,90'/%3E%3Cpath d='M-20,145 C95,110 160,220 260,155 C340,105 380,175 420,135'/%3E%3Cpath d='M-20,210 C70,170 140,280 250,225 C330,185 375,240 420,200'/%3E%3Cpath d='M-20,275 C100,235 160,340 270,285 C350,245 390,305 420,265'/%3E%3Cpath d='M-20,340 C85,305 170,385 280,345 C360,315 395,365 420,330'/%3E%3Cellipse cx='110' cy='110' rx='55' ry='35' transform='rotate(-15 110 110)'/%3E%3Cellipse cx='110' cy='110' rx='32' ry='18' transform='rotate(-15 110 110)'/%3E%3Cellipse cx='310' cy='280' rx='65' ry='40' transform='rotate(20 310 280)'/%3E%3Cellipse cx='310' cy='280' rx='38' ry='22' transform='rotate(20 310 280)'/%3E%3C/g%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg width='400' height='400' viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2310b981' stroke-opacity='0.09' stroke-width='1.2'%3E%3Cpath d='M-20,60 C60,20 140,120 220,80 C300,40 360,90 420,50'/%3E%3Cpath d='M-20,100 C80,60 150,170 240,115 C320,70 370,130 420,90'/%3E%3Cpath d='M-20,145 C95,110 160,220 260,155 C340,105 380,175 420,135'/%3E%3Cpath d='M-20,210 C70,170 140,280 250,225 C330,185 375,240 420,200'/%3E%3Cpath d='M-20,275 C100,235 160,340 270,285 C350,245 390,305 420,265'/%3E%3Cpath d='M-20,340 C85,305 170,385 280,345 C360,315 395,365 420,330'/%3E%3Cellipse cx='110' cy='110' rx='55' ry='35' transform='rotate(-15 110 110)'/%3E%3Cellipse cx='110' cy='110' rx='32' ry='18' transform='rotate(-15 110 110)'/%3E%3Cellipse cx='310' cy='280' rx='65' ry='40' transform='rotate(20 310 280)'/%3E%3Cellipse cx='310' cy='280' rx='38' ry='22' transform='rotate(20 310 280)'/%3E%3C/g%3E%3C/svg%3E");
             background-size: 400px 400px;
         }
 
-        .topo-bg-light {
-            background-image: url("data:image/svg+xml,%3Csvg width='400' height='400' viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%230d2818' stroke-opacity='0.04' stroke-width='1.2'%3E%3Cpath d='M-20,60 C60,20 140,120 220,80 C300,40 360,90 420,50'/%3E%3Cpath d='M-20,145 C95,110 160,220 260,155 C340,105 380,175 420,135'/%3E%3Cpath d='M-20,275 C100,235 160,340 270,285 C350,245 390,305 420,265'/%3E%3Cellipse cx='110' cy='110' rx='55' ry='35' transform='rotate(-15 110 110)'/%3E%3Cellipse cx='310' cy='280' rx='65' ry='40' transform='rotate(20 310 280)'/%3E%3C/g%3E%3C/svg%3E");
-            background-size: 400px 400px;
-        }
-
-        /* Grid overlay halus untuk nuansa GIS/Satelit */
         .spatial-grid {
             background-image: 
-                linear-gradient(to right, rgba(34, 197, 94, 0.06) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(34, 197, 94, 0.06) 1px, transparent 1px);
+                linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
             background-size: 64px 64px;
         }
 
-        /* Animasi Reveal saat Scroll */
+        /* ==================== PULL-STRING LAMP (TALI LAMPU) ==================== */
+        #lamp-widget {
+            position: fixed;
+            top: 74px;
+            right: 20px;
+            z-index: 60;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: none;
+        }
+
+        @media (max-width: 640px) {
+            #lamp-widget {
+                right: 12px;
+                top: 72px;
+            }
+        }
+
+        .lamp-aura {
+            position: absolute;
+            top: 24px;
+            width: 110px;
+            height: 110px;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(253, 224, 71, 0.55) 0%, rgba(253, 224, 71, 0.16) 42%, transparent 72%);
+            opacity: 0;
+            transform: scale(0.75);
+            transition: opacity 0.45s ease, transform 0.45s ease;
+            pointer-events: none;
+        }
+
+        [data-theme="light"] .lamp-aura {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        .lamp-bulb-fill {
+            fill: #334155;
+            transition: fill 0.4s ease, filter 0.4s ease;
+        }
+
+        [data-theme="light"] .lamp-bulb-fill {
+            fill: #fde047;
+            filter: drop-shadow(0 0 10px rgba(253, 224, 71, 0.95));
+        }
+
+        .lamp-shade {
+            fill: #102c1c;
+            stroke: #34d399;
+            transition: fill 0.4s ease, stroke 0.4s ease;
+        }
+
+        [data-theme="light"] .lamp-shade {
+            fill: #0d2818;
+            stroke: #059669;
+        }
+
+        #lamp-cord-handle {
+            cursor: grab;
+            transform-origin: top center;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        #lamp-cord-handle.dragging {
+            cursor: grabbing;
+            transition: none;
+        }
+
+        .lamp-hint {
+            position: absolute;
+            right: 52px;
+            top: 44px;
+            white-space: nowrap;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 6px 11px;
+            border-radius: 9999px;
+            background-color: var(--bg-card-solid);
+            color: var(--text-heading);
+            border: 1px solid var(--border-accent);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+            opacity: 0.92;
+            transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.4s ease, color 0.4s ease;
+            pointer-events: none;
+        }
+
+        #lamp-widget:hover .lamp-hint {
+            opacity: 1;
+            transform: translateX(-3px);
+        }
+
+        /* ==================== 3D TILT CARD (E-BOOK) ==================== */
+        .tilt-perspective {
+            perspective: 1200px;
+        }
+
+        .tilt-card {
+            transform-style: preserve-3d;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+            will-change: transform;
+        }
+
+        .tilt-card.tilting {
+            transition: transform 0.08s ease-out;
+        }
+
+        .tilt-pop {
+            transform: translateZ(34px);
+        }
+
+        .tilt-pop-sm {
+            transform: translateZ(20px);
+        }
+
+        .tilt-glare {
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.28) 0%, rgba(52, 211, 153, 0.12) 30%, transparent 65%);
+            mix-blend-mode: screen;
+            z-index: 20;
+        }
+
+        /* ==================== FOLLOW-PATH TIMELINE ==================== */
+        .path-step-card {
+            transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease, opacity 0.4s ease;
+        }
+
+        .path-step-card.step-active {
+            border-color: #10b981;
+            box-shadow: 0 18px 40px -12px rgba(16, 185, 129, 0.25);
+        }
+
+        .step-pill.pill-active {
+            background-color: #10b981;
+            color: #06120b;
+            border-color: #10b981;
+        }
+
+        /* ==================== MISC ANIMATIONS ==================== */
         .reveal {
             opacity: 0;
-            transform: translateY(24px);
-            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translateY(22px);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .reveal.active {
             opacity: 1;
             transform: translateY(0);
         }
 
-        /* Efek Hover Kartu Layanan */
-        .bento-card {
-            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-        }
-        .bento-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 20px 40px -15px rgba(13, 40, 24, 0.12);
-            border-color: rgba(16, 185, 129, 0.4);
-        }
-
-        /* Animasi Denyut Koordinat */
         @keyframes slow-pulse {
             0%, 100% { opacity: 0.4; transform: scale(1); }
-            50% { opacity: 0.9; transform: scale(1.05); }
+            50% { opacity: 0.85; transform: scale(1.06); }
         }
         .animate-slow-pulse {
             animation: slow-pulse 4s ease-in-out infinite;
         }
 
-        /* Transisi Tab Aktif */
         .filter-btn.active {
-            background-color: #0d2818;
-            color: #ffffff;
-            border-color: #0d2818;
+            background-color: #10b981;
+            color: #06120b;
+            border-color: #10b981;
         }
     </style>
 </head>
-<body class="bg-[#f8faf9] text-slate-800 antialiased selection:bg-emerald-500 selection:text-white overflow-x-hidden">
+<body class="antialiased selection:bg-emerald-500 selection:text-white overflow-x-hidden">
 
     <!-- ==================== NAVBAR GLASSMORPHISM ==================== -->
-    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-forest-950/75 backdrop-blur-md border-b border-white/10">
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 theme-nav backdrop-blur-md">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
                 <!-- Logo SVG Kustom KGS Spatial -->
                 <a href="#hero" class="flex items-center gap-3 group focus:outline-none">
-                    <div class="w-10 h-10 flex items-center justify-center rounded-xl bg-forest-800/80 border border-emerald-500/30 group-hover:border-emerald-400 transition-colors">
+                    <div class="w-10 h-10 flex items-center justify-center rounded-xl bg-forest-900 border border-emerald-500/40 group-hover:border-emerald-400 transition-colors shadow-md">
                         <svg width="26" height="26" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <!-- Poligon Hexagon Luar -->
                             <path d="M32 6L54 19V45L32 58L10 45V19L32 6Z" stroke="#34d399" stroke-width="3" stroke-linejoin="round"/>
-                            <!-- Garis Kontur Internal -->
                             <path d="M10 28C18 26 22 35 28 34" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
                             <path d="M10 38C18 35 24 44 30 43" stroke="#34d399" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
-                            <!-- Pin Lokasi -->
                             <path d="M32 16C26.5 16 22 20.5 22 26C22 33 32 42 32 42C32 42 42 33 42 26C42 20.5 37.5 16 32 16Z" fill="#0d2818" stroke="#ffffff" stroke-width="2.5"/>
                             <circle cx="32" cy="26" r="3.5" fill="#34d399"/>
-                            <!-- Daun Konservasi di Kanan Bawah -->
                             <path d="M32 52C32 52 38 38 52 34C50 48 38 54 32 52Z" fill="#10b981" stroke="#0d2818" stroke-width="1.5"/>
                         </svg>
                     </div>
                     <div class="flex flex-col">
-                        <span class="font-display font-extrabold text-lg tracking-tight text-white leading-none">
-                            KGS <span class="text-emerald-400 font-semibold">SPATIAL</span>
+                        <span class="font-display font-extrabold text-lg tracking-tight theme-heading leading-none">
+                            KGS <span class="text-emerald-500 font-semibold">SPATIAL</span>
                         </span>
-                        <span class="text-[10px] tracking-widest uppercase text-slate-400 mt-1">Mapping & Conservation</span>
+                        <span class="text-[10px] tracking-widest uppercase theme-muted mt-1">Mapping &amp; Conservation</span>
                     </div>
                 </a>
 
                 <!-- Navigasi Desktop -->
-                <nav class="hidden md:flex items-center gap-8">
-                    <a href="#layanan" class="text-sm font-medium text-slate-300 hover:text-emerald-400 transition-colors">Layanan</a>
-                    <a href="#showcase" class="text-sm font-medium text-slate-300 hover:text-emerald-400 transition-colors">Showcase Peta</a>
-                    <a href="#dampak" class="text-sm font-medium text-slate-300 hover:text-emerald-400 transition-colors">Dampak Spasial</a>
+                <nav class="hidden lg:flex items-center gap-7">
+                    <a href="#ebook" class="text-sm font-medium theme-body hover:text-emerald-500 transition-colors">E-Book</a>
+                    <a href="#layanan" class="text-sm font-medium theme-body hover:text-emerald-500 transition-colors">Layanan</a>
+                    <a href="#alur-skt-nkt" class="text-sm font-medium theme-body hover:text-emerald-500 transition-colors">Alur SKT/NKT</a>
+                    <a href="#showcase" class="text-sm font-medium theme-body hover:text-emerald-500 transition-colors">Showcase Peta</a>
+                    <a href="#dampak" class="text-sm font-medium theme-body hover:text-emerald-500 transition-colors">Dampak</a>
                     <a href="#kontak" class="px-5 py-2.5 rounded-full text-sm font-semibold bg-emerald-500 text-forest-950 hover:bg-emerald-400 transition-all shadow-lg shadow-emerald-500/20">
                         Mulai Kolaborasi
                     </a>
                 </nav>
 
                 <!-- Tombol Menu Mobile -->
-                <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors">
+                <button id="mobile-menu-btn" aria-label="Buka Menu" class="lg:hidden p-2.5 rounded-xl theme-body hover:bg-emerald-500/10 transition-colors">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                     </svg>
@@ -148,94 +373,115 @@
         </div>
 
         <!-- Dropdown Menu Mobile -->
-        <div id="mobile-menu" class="hidden md:hidden bg-forest-950/95 backdrop-blur-xl border-b border-white/10 px-4 pt-2 pb-6 space-y-2">
-            <a href="#layanan" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-emerald-400">Layanan</a>
-            <a href="#showcase" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-emerald-400">Showcase Peta</a>
-            <a href="#dampak" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-emerald-400">Dampak Spasial</a>
-            <a href="#kontak" class="mobile-link block px-4 py-3 mt-2 rounded-xl text-center text-base font-semibold bg-emerald-500 text-forest-950">Mulai Kolaborasi</a>
+        <div id="mobile-menu" class="hidden lg:hidden theme-nav backdrop-blur-xl px-4 pt-2 pb-6 space-y-1.5">
+            <a href="#ebook" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium theme-heading hover:bg-emerald-500/10">E-Book Resmi</a>
+            <a href="#layanan" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium theme-heading hover:bg-emerald-500/10">Layanan</a>
+            <a href="#alur-skt-nkt" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium theme-heading hover:bg-emerald-500/10">Alur Pendataan SKT &amp; NKT</a>
+            <a href="#showcase" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium theme-heading hover:bg-emerald-500/10">Showcase Peta</a>
+            <a href="#dampak" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium theme-heading hover:bg-emerald-500/10">Dampak Spasial</a>
+            <a href="#kontak" class="mobile-link block px-4 py-3 mt-2 rounded-xl text-center text-sm font-semibold bg-emerald-500 text-forest-950">Mulai Kolaborasi</a>
         </div>
     </header>
 
+    <!-- ==================== INTERACTIVE PULL-STRING LAMP (TALI LAMPU) ==================== -->
+    <div id="lamp-widget" aria-label="Tarik tali lampu untuk mengganti Mode Gelap atau Mode Terang">
+        <div class="lamp-aura"></div>
+        <div id="lamp-hint" class="lamp-hint hidden sm:block">Tarik untuk Mode Terang</div>
+
+        <!-- Kap Lampu & Bohlam -->
+        <svg width="46" height="42" viewBox="0 0 46 42" fill="none" xmlns="http://www.w3.org/2000/svg" class="relative z-10 pointer-events-none">
+            <!-- Kabel gantung pendek dari navbar -->
+            <line x1="23" y1="0" x2="23" y2="10" stroke="#10b981" stroke-width="2" stroke-opacity="0.7"/>
+            <!-- Bohlam -->
+            <circle cx="23" cy="31" r="7.5" class="lamp-bulb-fill"/>
+            <!-- Kap lampu minimalis -->
+            <path d="M12 28C12 19 16.5 11 23 11C29.5 11 34 19 34 28H12Z" class="lamp-shade" stroke-width="1.8"/>
+            <rect x="20" y="8" width="6" height="4" rx="1.5" fill="#10b981"/>
+        </svg>
+
+        <!-- Tali Lampu yang Bisa Ditarik (Drag / Click) -->
+        <div id="lamp-cord-handle" role="button" tabindex="0" title="Tarik atau klik untuk ganti mode" class="relative z-20 -mt-1 flex flex-col items-center px-3 pb-3">
+            <div id="lamp-string-line" class="w-[2.5px] h-14 bg-gradient-to-b from-emerald-500/90 to-emerald-400 rounded-full transition-all duration-150"></div>
+            <!-- Bandul / Tassel -->
+            <div class="w-4 h-5 rounded-full bg-emerald-500 border-2 border-white/80 shadow-lg flex items-center justify-center -mt-0.5 hover:scale-110 transition-transform">
+                <span class="w-1.5 h-1.5 rounded-full bg-forest-950"></span>
+            </div>
+        </div>
+    </div>
+
     <main>
         <!-- ==================== SECTION 1: HERO ==================== -->
-        <section id="hero" class="relative min-h-screen flex items-center bg-forest-950 topo-bg overflow-hidden pt-20">
-            <!-- Overlay Grid & Gradient Glow -->
+        <section id="hero" class="relative min-h-screen flex items-center topo-bg overflow-hidden pt-20">
             <div class="absolute inset-0 spatial-grid pointer-events-none"></div>
             <div class="absolute top-1/4 -right-32 w-96 h-96 bg-emerald-500/15 rounded-full blur-3xl animate-slow-pulse pointer-events-none"></div>
-            <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-forest-600/30 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-emerald-600/15 rounded-full blur-3xl pointer-events-none"></div>
 
             <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 w-full">
                 <div class="grid lg:grid-cols-12 gap-12 items-center">
                     <!-- Teks Utama Hero -->
-                    <div class="lg:col-span-7 space-y-8">
-                        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-forest-800/80 border border-emerald-500/30 text-emerald-400 text-xs font-semibold tracking-wider uppercase">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    <div class="lg:col-span-7 space-y-7">
+                        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-500 text-xs font-semibold tracking-wider uppercase">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
                             Geospatial • Mapping • Conservation
                         </div>
 
-                        <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.12] tracking-tight">
-                            Pemetaan Presisi untuk <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">Masa Depan Hutan Kita.</span>
+                        <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl theme-heading leading-[1.12] tracking-tight">
+                            Pemetaan Presisi untuk <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-400">Masa Depan Hutan Kita.</span>
                         </h1>
 
-                        <p class="text-lg text-slate-300 max-w-2xl leading-relaxed">
+                        <p class="text-base sm:text-lg theme-body max-w-2xl leading-relaxed">
                             KGS Spatial mengubah data spasial, citra satelit, dan survei lapangan menjadi keputusan konservasi nyata—mendukung identifikasi area NKT/HCV, SKT/HCS, serta kepastian ruang kelola masyarakat.
                         </p>
 
                         <div class="flex flex-col sm:flex-row gap-4 pt-2">
-                            <a href="#showcase" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full font-semibold bg-emerald-500 text-forest-950 hover:bg-emerald-400 transition-all shadow-lg shadow-emerald-500/25">
-                                Jelajahi Peta
+                            <a href="#ebook" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full font-semibold bg-emerald-500 text-forest-950 hover:bg-emerald-400 transition-all shadow-lg shadow-emerald-500/25">
+                                Lihat E-Book Resmi
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
                                 </svg>
                             </a>
-                            <a href="#kontak" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full font-semibold text-white bg-white/5 border border-white/15 hover:bg-white/10 hover:border-emerald-400/50 transition-all backdrop-blur-sm">
-                                Mulai Kolaborasi
+                            <a href="#alur-skt-nkt" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full font-semibold theme-heading theme-card hover:border-emerald-500/60 transition-all">
+                                Alur Pendataan SKT &amp; NKT
                             </a>
                         </div>
                     </div>
 
                     <!-- Kartu Status Glassmorphism Melayang -->
                     <div class="lg:col-span-5 relative">
-                        <div class="rounded-3xl bg-forest-900/70 backdrop-blur-xl border border-white/10 p-6 shadow-2xl space-y-5">
-                            <!-- Header Kartu -->
-                            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                        <div class="rounded-3xl theme-card backdrop-blur-xl p-6 space-y-5">
+                            <div class="flex items-center justify-between border-b border-emerald-500/15 pb-4">
                                 <div class="flex items-center gap-2">
                                     <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
-                                    <span class="text-xs font-mono text-slate-300 tracking-wide">LIVE TELEMETRY // GIS</span>
+                                    <span class="text-xs font-mono theme-muted tracking-wide">LIVE TELEMETRY // GIS</span>
                                 </div>
-                                <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-400 text-[11px] font-semibold">Offline-First Ready</span>
+                                <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-500 text-[11px] font-semibold">Offline-First Ready</span>
                             </div>
 
                             <!-- Visual Mini Radar/Kontur SVG -->
-                            <div class="relative rounded-2xl bg-forest-950/90 border border-white/5 overflow-hidden h-44 flex items-center justify-center">
-                                <svg class="w-full h-full opacity-90" viewBox="0 0 400 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <!-- Grid -->
-                                    <path d="M0 45H400M0 90H400M0 135H400M80 0V180M160 0V180M240 0V180M320 0V180" stroke="#10b981" stroke-opacity="0.12" stroke-width="1"/>
-                                    <!-- Kontur -->
-                                    <path d="M-10 120C60 80 120 150 200 100C280 50 340 110 410 70" stroke="#34d399" stroke-opacity="0.25" stroke-width="1.5"/>
-                                    <path d="M-10 150C70 115 130 175 210 125C290 75 350 135 410 95" stroke="#10b981" stroke-opacity="0.2" stroke-width="1.5"/>
-                                    <!-- Poligon Hutan -->
-                                    <path d="M120 45L190 30L250 65L235 125L155 135L105 90L120 45Z" fill="#10b981" fill-opacity="0.22" stroke="#34d399" stroke-width="2"/>
-                                    <path d="M250 65L310 55L335 105L280 140L235 125L250 65Z" fill="#0d9488" fill-opacity="0.2" stroke="#2dd4bf" stroke-width="1.5" stroke-dasharray="4 3"/>
-                                    <!-- Titik Sampel -->
+                            <div class="relative rounded-2xl bg-forest-950 border border-emerald-500/20 overflow-hidden h-44 flex items-center justify-center">
+                                <svg class="w-full h-full opacity-95" viewBox="0 0 400 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M0 45H400M0 90H400M0 135H400M80 0V180M160 0V180M240 0V180M320 0V180" stroke="#10b981" stroke-opacity="0.14" stroke-width="1"/>
+                                    <path d="M-10 120C60 80 120 150 200 100C280 50 340 110 410 70" stroke="#34d399" stroke-opacity="0.28" stroke-width="1.5"/>
+                                    <path d="M-10 150C70 115 130 175 210 125C290 75 350 135 410 95" stroke="#10b981" stroke-opacity="0.22" stroke-width="1.5"/>
+                                    <path d="M120 45L190 30L250 65L235 125L155 135L105 90L120 45Z" fill="#10b981" fill-opacity="0.25" stroke="#34d399" stroke-width="2"/>
+                                    <path d="M250 65L310 55L335 105L280 140L235 125L250 65Z" fill="#0d9488" fill-opacity="0.22" stroke="#2dd4bf" stroke-width="1.5" stroke-dasharray="4 3"/>
                                     <circle cx="175" cy="80" r="5" fill="#34d399"/>
                                     <circle cx="175" cy="80" r="12" stroke="#34d399" stroke-opacity="0.5" stroke-width="1.5"/>
                                     <circle cx="280" cy="95" r="4" fill="#2dd4bf"/>
                                 </svg>
-                                <div class="absolute bottom-3 left-3 px-2.5 py-1 rounded bg-forest-950/80 border border-white/10 text-[10px] font-mono text-emerald-300">
+                                <div class="absolute bottom-3 left-3 px-2.5 py-1 rounded bg-forest-950/90 border border-emerald-500/30 text-[10px] font-mono text-emerald-300">
                                     0°01'35"S 109°20'29"E
                                 </div>
                             </div>
 
-                            <!-- Indikator Ringkas -->
                             <div class="grid grid-cols-2 gap-3">
-                                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/5">
-                                    <p class="text-[11px] text-slate-400">Standar Analisis</p>
-                                    <p class="text-sm font-bold text-white mt-0.5">NKT / HCV & SKT</p>
+                                <div class="p-3.5 rounded-2xl bg-emerald-500/5 border border-emerald-500/15">
+                                    <p class="text-[11px] theme-muted">Standar Analisis</p>
+                                    <p class="text-sm font-bold theme-heading mt-0.5">NKT / HCV &amp; SKT</p>
                                 </div>
-                                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/5">
-                                    <p class="text-[11px] text-slate-400">Akurasi Lapangan</p>
-                                    <p class="text-sm font-bold text-emerald-400 mt-0.5">Sub-Meter GNSS</p>
+                                <div class="p-3.5 rounded-2xl bg-emerald-500/5 border border-emerald-500/15">
+                                    <p class="text-[11px] theme-muted">Akurasi Lapangan</p>
+                                    <p class="text-sm font-bold text-emerald-500 mt-0.5">Sub-Meter GNSS</p>
                                 </div>
                             </div>
                         </div>
@@ -244,75 +490,208 @@
             </div>
         </section>
 
-        <!-- ==================== SECTION 2: LAYANAN & KAPABILITAS ==================== -->
-        <section id="layanan" class="py-24 bg-[#f8faf9] topo-bg-light">
+        <!-- ==================== SECTION 2: E-BOOK SPOTLIGHT (3D TILT CARD) ==================== -->
+        <section id="ebook" class="py-24 theme-surface border-y border-emerald-500/10 relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                    
+                    <!-- 3D Cursor-Following Tilt Card Thumbnail -->
+                    <div class="lg:col-span-5 flex justify-center reveal">
+                        <div class="tilt-perspective w-full max-w-[360px]">
+                            <a id="ebook-tilt-card"
+                               href="https://drive.google.com/file/d/1HaQVz-OYKyvNJDwrHhzdfEpjBv5jnIvu/view"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               aria-label="Buka E-Book Panduan Lengkap GIS, Pemetaan, & Konservasi Modern di Google Drive"
+                               class="tilt-card block relative aspect-[4/5] rounded-3xl overflow-hidden bg-forest-950 border border-emerald-500/40 shadow-2xl cursor-pointer group">
+                                
+                                <!-- Dynamic Specular Glare Overlay -->
+                                <div id="ebook-glare" class="tilt-glare"></div>
+
+                                <!-- Gambar Thumbnail Asli (otomatis fallback ke desain HTML/SVG jika file belum ada di repo) -->
+                                <img src="thumbnail-ebook.jpg"
+                                     alt="Thumbnail E-Book Panduan Lengkap GIS, Pemetaan, & Konservasi Modern KGS Spatial"
+                                     class="w-full h-full object-cover relative z-10"
+                                     onerror="this.style.display='none'; document.getElementById('ebook-fallback').classList.remove('hidden');">
+
+                                <!-- Fallback Visual Pixel-Sharp yang Menyerupai Thumbnail KGS Spatial -->
+                                <div id="ebook-fallback" class="hidden absolute inset-0 z-10 flex flex-col justify-between p-6 bg-gradient-to-b from-[#0b2517] via-[#07180f] to-[#05100a] topo-bg">
+                                    <div class="absolute inset-0 spatial-grid opacity-70 pointer-events-none"></div>
+
+                                    <!-- Header Badge & Judul -->
+                                    <div class="relative z-10 text-center space-y-2 tilt-pop">
+                                        <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-400 text-forest-950 font-display font-extrabold text-[11px] tracking-wider uppercase shadow-md">
+                                            E-BOOK BARU
+                                        </span>
+                                        <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white leading-tight tracking-tight">
+                                            PANDUAN LENGKAP<br>
+                                            <span class="text-emerald-400">GIS &amp; PEMETAAN</span>
+                                        </h3>
+                                        <p class="text-xs text-slate-200 font-medium">7 Bab Praktis + Ilustrasi Visual</p>
+                                    </div>
+
+                                    <!-- 3D Book Mockup di Tengah -->
+                                    <div class="relative z-10 mx-auto w-[66%] aspect-[3/4] rounded-r-xl rounded-l-sm bg-gradient-to-br from-[#0e301d] to-[#06140c] border border-emerald-400/35 shadow-[0_20px_35px_rgba(0,0,0,0.75)] p-3.5 flex flex-col justify-between tilt-pop-sm">
+                                        <!-- Spine highlight -->
+                                        <div class="absolute left-0 top-0 bottom-0 w-2 bg-gradient-to-r from-white/15 to-transparent rounded-l-sm"></div>
+                                        <div class="text-center pt-1">
+                                            <p class="font-display font-extrabold text-[10px] text-white leading-tight tracking-wide">
+                                                PANDUAN LENGKAP<br>GIS, PEMETAAN<br>
+                                                <span class="text-emerald-400">&amp; KONSERVASI MODERN</span>
+                                            </p>
+                                        </div>
+                                        <!-- Glowing Polygon Forest Map SVG -->
+                                        <svg viewBox="0 0 180 120" class="w-full h-auto my-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M25 32L68 18L118 28L154 50L142 96L92 108L38 92L18 62Z" fill="#10b981" fill-opacity="0.22" stroke="#34d399" stroke-width="2"/>
+                                            <path d="M68 18L84 62L38 92M118 28L84 62L142 96M25 32L84 62L154 50" stroke="#34d399" stroke-opacity="0.55" stroke-width="1"/>
+                                            <circle cx="84" cy="62" r="3.5" fill="#34d399"/>
+                                            <circle cx="68" cy="18" r="2.5" fill="#6ee7b7"/>
+                                            <circle cx="118" cy="28" r="2.5" fill="#6ee7b7"/>
+                                            <circle cx="142" cy="96" r="2.5" fill="#6ee7b7"/>
+                                            <circle cx="38" cy="92" r="2.5" fill="#6ee7b7"/>
+                                        </svg>
+                                        <p class="text-[8px] font-display font-bold tracking-widest text-slate-300 text-center">KGS SPATIAL</p>
+                                    </div>
+
+                                    <!-- Footer Thumbnail -->
+                                    <div class="relative z-10 flex items-center justify-between pt-2 tilt-pop-sm">
+                                        <span class="text-xs font-semibold text-slate-300">@kgs.spatial</span>
+                                        <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-400 group-hover:translate-x-1 transition-transform">
+                                            Buka PDF →
+                                        </span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Detail E-Book & CTA -->
+                    <div class="lg:col-span-7 space-y-6 reveal">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-500 text-xs font-bold tracking-wider uppercase">
+                            E-Book Resmi KGS Spatial
+                        </div>
+
+                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl theme-heading leading-tight">
+                            Panduan Lengkap GIS, Pemetaan, &amp; Konservasi Modern.
+                        </h2>
+
+                        <p class="theme-body leading-relaxed">
+                            Rangkuman ilmu terstruktur dari teori hingga praktik lapangan—dilengkapi ilustrasi visual modern agar konsep teknis GIS lebih mudah dipahami. Arahkan kursor pada sampul di samping atau klik langsung untuk mengakses dokumen.
+                        </p>
+
+                        <!-- Daftar 7 Bab Ringkas -->
+                        <div class="grid sm:grid-cols-2 gap-3 pt-2">
+                            <div class="flex items-center gap-3 p-3 rounded-2xl theme-card">
+                                <span class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-500 font-bold text-xs flex items-center justify-center shrink-0">01</span>
+                                <span class="text-xs sm:text-sm font-medium theme-heading">Fondasi GIS &amp; Model Data Spasial</span>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 rounded-2xl theme-card">
+                                <span class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-500 font-bold text-xs flex items-center justify-center shrink-0">02</span>
+                                <span class="text-xs sm:text-sm font-medium theme-heading">Sistem Koordinat &amp; Proyeksi UTM</span>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 rounded-2xl theme-card">
+                                <span class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-500 font-bold text-xs flex items-center justify-center shrink-0">03</span>
+                                <span class="text-xs sm:text-sm font-medium theme-heading">Kartografi &amp; Layout Peta Profesional</span>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 rounded-2xl theme-card">
+                                <span class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-500 font-bold text-xs flex items-center justify-center shrink-0">04</span>
+                                <span class="text-xs sm:text-sm font-medium theme-heading">Penginderaan Jauh &amp; Indeks NDVI</span>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 rounded-2xl theme-card">
+                                <span class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-500 font-bold text-xs flex items-center justify-center shrink-0">05</span>
+                                <span class="text-xs sm:text-sm font-medium theme-heading">Survei Lapangan Offline-First</span>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 rounded-2xl theme-card">
+                                <span class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-500 font-bold text-xs flex items-center justify-center shrink-0">06</span>
+                                <span class="text-xs sm:text-sm font-medium theme-heading">Konservasi NKT/HCV, SKT/HCS &amp; WebGIS</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 flex flex-wrap items-center gap-4">
+                            <a href="https://drive.google.com/file/d/1HaQVz-OYKyvNJDwrHhzdfEpjBv5jnIvu/view"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="inline-flex items-center gap-2.5 px-7 py-4 rounded-full font-semibold bg-emerald-500 text-forest-950 hover:bg-emerald-400 transition-all shadow-lg shadow-emerald-500/25">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                </svg>
+                                Akses E-Book di Google Drive
+                            </a>
+                            <span class="text-xs theme-muted">Format PDF • Siap dibaca di HP &amp; Laptop</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 3: LAYANAN & KAPABILITAS ==================== -->
+        <section id="layanan" class="py-24 topo-bg">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="max-w-2xl mb-16 reveal">
-                    <span class="text-xs font-bold tracking-widest uppercase text-emerald-600">Layanan & Kapabilitas</span>
-                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-forest-900 mt-3 leading-tight">
+                    <span class="text-xs font-bold tracking-widest uppercase text-emerald-500">Layanan &amp; Kapabilitas</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl theme-heading mt-3 leading-tight">
                         Solusi Spasial Terintegrasi dari Lapangan hingga WebGIS.
                     </h2>
-                    <p class="text-slate-600 mt-4 leading-relaxed">
+                    <p class="theme-body mt-4 leading-relaxed">
                         Kami memadukan akurasi pemetaan lapangan dengan analisis ekologi modern untuk mendukung pengelolaan sumber daya alam yang berkelanjutan.
                     </p>
                 </div>
 
-                <!-- Grid Bento 3 Kolom -->
                 <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
                     <!-- Kartu 1 -->
-                    <div class="bento-card reveal bg-white rounded-3xl p-8 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+                    <div class="theme-card theme-card-hover reveal rounded-3xl p-8 flex flex-col justify-between">
                         <div>
-                            <div class="w-14 h-14 rounded-2xl bg-forest-900 text-emerald-400 flex items-center justify-center mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 text-emerald-500 border border-emerald-500/25 flex items-center justify-center mb-6">
                                 <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
                                 </svg>
                             </div>
-                            <h3 class="font-display font-bold text-xl text-forest-900 mb-3">Pemetaan & Mobile GIS</h3>
-                            <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            <h3 class="font-display font-bold text-xl theme-heading mb-3">Pemetaan &amp; Mobile GIS</h3>
+                            <p class="theme-body text-sm leading-relaxed mb-6">
                                 Survei batas wilayah presisi dan pemetaan partisipatif dengan alur kerja <em>offline-first</em> yang andal di area tanpa sinyal (<em>blank-spot</em>).
                             </p>
                         </div>
-                        <ul class="space-y-2.5 text-sm text-slate-700 border-t border-slate-100 pt-5">
-                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Offline-first Mobile GIS & Geotagging</li>
-                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Penentuan Batas & Poligon Presisi</li>
+                        <ul class="space-y-2.5 text-sm theme-body border-t border-emerald-500/15 pt-5">
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Offline-first Mobile GIS &amp; Geotagging</li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Penentuan Batas &amp; Poligon Presisi</li>
                             <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Pemetaan Partisipatif Desa</li>
                         </ul>
                     </div>
 
-                    <!-- Kartu 2 (Highlight Gelap) -->
-                    <div class="bento-card reveal bg-forest-900 rounded-3xl p-8 border border-forest-700 shadow-lg flex flex-col justify-between text-white">
+                    <!-- Kartu 2 (Highlight) -->
+                    <div class="theme-card-hover reveal bg-gradient-to-br from-forest-800 to-forest-950 rounded-3xl p-8 border border-emerald-500/40 shadow-xl flex flex-col justify-between text-white">
                         <div>
-                            <div class="w-14 h-14 rounded-2xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/35 flex items-center justify-center mb-6">
                                 <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
                                 </svg>
                             </div>
-                            <h3 class="font-display font-bold text-xl text-white mb-3">Konservasi NKT & SKT</h3>
+                            <h3 class="font-display font-bold text-xl text-white mb-3">Konservasi NKT &amp; SKT</h3>
                             <p class="text-slate-300 text-sm leading-relaxed mb-6">
                                 Identifikasi dan pemodelan spasial untuk area bernilai konservasi tinggi (NKT/HCV) serta hutan stok karbon tinggi (SKT/HCS).
                             </p>
                         </div>
                         <ul class="space-y-2.5 text-sm text-slate-200 border-t border-white/10 pt-5">
-                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Analisis Ekologi & Habitat Satwa</li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Analisis Ekologi &amp; Habitat Satwa</li>
                             <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Estimasi Cadangan Karbon Tinggi</li>
                             <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Zonasi Perlindungan Sumber Air</li>
                         </ul>
                     </div>
 
                     <!-- Kartu 3 -->
-                    <div class="bento-card reveal bg-white rounded-3xl p-8 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+                    <div class="theme-card theme-card-hover reveal rounded-3xl p-8 flex flex-col justify-between">
                         <div>
-                            <div class="w-14 h-14 rounded-2xl bg-forest-900 text-emerald-400 flex items-center justify-center mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 text-emerald-500 border border-emerald-500/25 flex items-center justify-center mb-6">
                                 <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                                 </svg>
                             </div>
-                            <h3 class="font-display font-bold text-xl text-forest-900 mb-3">WebGIS & Remote Sensing</h3>
-                            <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            <h3 class="font-display font-bold text-xl theme-heading mb-3">WebGIS &amp; Remote Sensing</h3>
+                            <p class="theme-body text-sm leading-relaxed mb-6">
                                 Pengembangan dashboard WebGIS interaktif dan interpretasi citra satelit resolusi tinggi untuk pemantauan perubahan tutupan lahan.
                             </p>
                         </div>
-                        <ul class="space-y-2.5 text-sm text-slate-700 border-t border-slate-100 pt-5">
+                        <ul class="space-y-2.5 text-sm theme-body border-t border-emerald-500/15 pt-5">
                             <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Dashboard Monitoring Interaktif</li>
                             <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Klasifikasi Tutupan Lahan (NDVI)</li>
                             <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Layout Peta Tematik Profesional</li>
@@ -322,42 +701,176 @@
             </div>
         </section>
 
-        <!-- ==================== SECTION 3: SHOWCASE PETA INTERAKTIF ==================== -->
-        <section id="showcase" class="py-24 bg-white border-y border-slate-200/70">
+        <!-- ==================== SECTION 4: FOLLOW-PATH ALUR PENDATAAN SKT & NKT ==================== -->
+        <section id="alur-skt-nkt" class="py-24 theme-surface border-y border-emerald-500/10 relative overflow-hidden">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+                    <span class="text-xs font-bold tracking-widest uppercase text-emerald-500">Metodologi Lapangan</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl theme-heading mt-3">
+                        Alur Pendataan SKT &amp; NKT.
+                    </h2>
+                    <p class="theme-body mt-4 text-sm sm:text-base">
+                        Gulir ke bawah untuk mengikuti jalur GPS interaktif dari tahap pra-survei satelit hingga validasi partisipatif bersama masyarakat.
+                    </p>
+                </div>
+
+                <!-- Step Pills Navigasi Cepat -->
+                <div class="flex flex-wrap justify-center gap-2 mb-14 reveal">
+                    <button data-target-step="0" class="step-pill pill-active px-3.5 py-1.5 rounded-full text-xs font-semibold border border-emerald-500/30 theme-body transition-all">01. Pra-Survei</button>
+                    <button data-target-step="1" class="step-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border border-emerald-500/30 theme-body transition-all">02. Plot SKT</button>
+                    <button data-target-step="2" class="step-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border border-emerald-500/30 theme-body transition-all">03. NKT &amp; Mata Air</button>
+                    <button data-target-step="3" class="step-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border border-emerald-500/30 theme-body transition-all">04. Kalkulasi GIS</button>
+                    <button data-target-step="4" class="step-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border border-emerald-500/30 theme-body transition-all">05. Validasi</button>
+                </div>
+
+                <!-- Container Follow-Path -->
+                <div id="follow-path-container" class="relative">
+                    
+                    <!-- SVG S-Curve untuk Desktop (Hidden on Mobile) -->
+                    <svg id="desktop-path-svg" class="hidden md:block absolute left-1/2 -translate-x-1/2 top-0 h-full w-48 pointer-events-none z-0" viewBox="0 0 200 1000" preserveAspectRatio="none" fill="none">
+                        <!-- Jalur dasar putus-putus -->
+                        <path d="M 100 20 C 170 130, 170 210, 100 260 C 30 310, 30 430, 100 500 C 170 570, 170 690, 100 740 C 30 790, 30 900, 100 980"
+                              stroke="currentColor" class="text-emerald-500/20" stroke-width="3" stroke-dasharray="8 8"/>
+                        <!-- Jalur progres menyala -->
+                        <path id="desktop-progress-path"
+                              d="M 100 20 C 170 130, 170 210, 100 260 C 30 310, 30 430, 100 500 C 170 570, 170 690, 100 740 C 30 790, 30 900, 100 980"
+                              stroke="#10b981" stroke-width="4" stroke-linecap="round"/>
+                        <!-- Marker GPS Tracker -->
+                        <g id="desktop-tracker" transform="translate(100, 20)">
+                            <circle r="14" fill="#10b981" fill-opacity="0.25"/>
+                            <circle r="7" fill="#34d399" stroke="#06120b" stroke-width="2.5"/>
+                        </g>
+                    </svg>
+
+                    <!-- SVG Rel Vertikal untuk Mobile -->
+                    <svg id="mobile-path-svg" class="md:hidden absolute left-4 top-0 h-full w-8 pointer-events-none z-0" viewBox="0 0 32 1000" preserveAspectRatio="none" fill="none">
+                        <path d="M 16 20 L 16 980" stroke="currentColor" class="text-emerald-500/20" stroke-width="3" stroke-dasharray="7 7"/>
+                        <path id="mobile-progress-path" d="M 16 20 L 16 980" stroke="#10b981" stroke-width="3.5" stroke-linecap="round"/>
+                        <g id="mobile-tracker" transform="translate(16, 20)">
+                            <circle r="10" fill="#10b981" fill-opacity="0.25"/>
+                            <circle r="5.5" fill="#34d399" stroke="#06120b" stroke-width="2"/>
+                        </g>
+                    </svg>
+
+                    <!-- 5 Milestone Steps -->
+                    <div class="relative z-10 space-y-10 md:space-y-16 pl-12 md:pl-0">
+                        
+                        <!-- Step 1 (Kiri di Desktop) -->
+                        <div class="path-step grid md:grid-cols-2 gap-6 items-center" data-step="0">
+                            <div class="path-step-card theme-card rounded-3xl p-6 sm:p-7 md:mr-14">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-500 font-mono font-bold text-xs">STEP 01</span>
+                                    <span class="text-xs theme-muted font-mono">REMOTE SENSING</span>
+                                </div>
+                                <h3 class="font-display font-bold text-xl theme-heading">Pra-Survei &amp; Citra Satelit</h3>
+                                <p class="theme-body text-sm leading-relaxed mt-2">
+                                    Interpretasi tutupan lahan awal menggunakan citra Sentinel-2 &amp; indeks NDVI, stratifikasi kelas hutan, serta penentuan titik plot sampel SKT secara acak terstratifikasi.
+                                </p>
+                            </div>
+                            <div class="hidden md:block"></div>
+                        </div>
+
+                        <!-- Step 2 (Kanan di Desktop) -->
+                        <div class="path-step grid md:grid-cols-2 gap-6 items-center" data-step="1">
+                            <div class="hidden md:block"></div>
+                            <div class="path-step-card theme-card rounded-3xl p-6 sm:p-7 md:ml-14">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-500 font-mono font-bold text-xs">STEP 02</span>
+                                    <span class="text-xs theme-muted font-mono">FIELDWORK SKT</span>
+                                </div>
+                                <h3 class="font-display font-bold text-xl theme-heading">Survei Lapangan &amp; Plot SKT</h3>
+                                <p class="theme-body text-sm leading-relaxed mt-2">
+                                    Pengukuran diameter pohon setinggi dada (DBH 1,3 m), tinggi pohon, serta identifikasi jenis lewat karakteristik kulit &amp; serat kayu menggunakan alur kerja <em>offline-first</em>.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 (Kiri di Desktop) -->
+                        <div class="path-step grid md:grid-cols-2 gap-6 items-center" data-step="2">
+                            <div class="path-step-card theme-card rounded-3xl p-6 sm:p-7 md:mr-14">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-500 font-mono font-bold text-xs">STEP 03</span>
+                                    <span class="text-xs theme-muted font-mono">HCV 1–6 ASSESSMENT</span>
+                                </div>
+                                <h3 class="font-display font-bold text-xl theme-heading">Identifikasi NKT 1–6 &amp; Mata Air</h3>
+                                <p class="theme-body text-sm leading-relaxed mt-2">
+                                    Pemetaan habitat satwa dilindungi, koridor ekologi, daerah tangkapan air (NKT 4), sumber mata air bersih warga dari rimba (NKT 5), hingga area hutan adat (NKT 6).
+                                </p>
+                            </div>
+                            <div class="hidden md:block"></div>
+                        </div>
+
+                        <!-- Step 4 (Kanan di Desktop) -->
+                        <div class="path-step grid md:grid-cols-2 gap-6 items-center" data-step="3">
+                            <div class="hidden md:block"></div>
+                            <div class="path-step-card theme-card rounded-3xl p-6 sm:p-7 md:ml-14">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-500 font-mono font-bold text-xs">STEP 04</span>
+                                    <span class="text-xs theme-muted font-mono">SPATIAL ANALYSIS</span>
+                                </div>
+                                <h3 class="font-display font-bold text-xl theme-heading">Kalkulasi Biomassa &amp; Analisis GIS</h3>
+                                <p class="theme-body text-sm leading-relaxed mt-2">
+                                    Estimasi cadangan karbon di atas permukaan tanah (ton C/Ha), verifikasi topologi poligon pada proyeksi UTM, dan pemodelan zonasi lindung terpadu.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Step 5 (Kiri di Desktop) -->
+                        <div class="path-step grid md:grid-cols-2 gap-6 items-center" data-step="4">
+                            <div class="path-step-card theme-card rounded-3xl p-6 sm:p-7 md:mr-14">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-500 font-mono font-bold text-xs">STEP 05</span>
+                                    <span class="text-xs theme-muted font-mono">FPIC &amp; WEBGIS</span>
+                                </div>
+                                <h3 class="font-display font-bold text-xl theme-heading">Pemetaan Partisipatif &amp; Validasi</h3>
+                                <p class="theme-body text-sm leading-relaxed mt-2">
+                                    Diskusi bersama masyarakat lokal (FPIC), penetapan batas ruang kelola desa yang sah dan diakui bersama, serta integrasi ke sistem WebGIS monitoring.
+                                </p>
+                            </div>
+                            <div class="hidden md:block"></div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 5: SHOWCASE PETA INTERAKTIF ==================== -->
+        <section id="showcase" class="py-24 topo-bg">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
                     <div class="max-w-xl">
-                        <span class="text-xs font-bold tracking-widest uppercase text-emerald-600">Showcase Peta</span>
-                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-forest-900 mt-3">
-                            Portofolio Pemetaan & Analisis.
+                        <span class="text-xs font-bold tracking-widest uppercase text-emerald-500">Showcase Peta</span>
+                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl theme-heading mt-3">
+                            Portofolio Pemetaan &amp; Analisis.
                         </h2>
                     </div>
 
                     <!-- Filter Kategori -->
                     <div class="flex flex-wrap gap-2" id="filter-container">
-                        <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-200 text-slate-600 hover:border-forest-900 transition-all">Semua</button>
-                        <button data-filter="tutupan-lahan" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-200 text-slate-600 hover:border-forest-900 transition-all">Tutupan Lahan</button>
-                        <button data-filter="konservasi" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-200 text-slate-600 hover:border-forest-900 transition-all">Konservasi NKT</button>
-                        <button data-filter="partisipatif" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-200 text-slate-600 hover:border-forest-900 transition-all">Partisipatif</button>
+                        <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-emerald-500/30 theme-body hover:border-emerald-500 transition-all">Semua</button>
+                        <button data-filter="tutupan-lahan" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-emerald-500/30 theme-body hover:border-emerald-500 transition-all">Tutupan Lahan</button>
+                        <button data-filter="konservasi" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-emerald-500/30 theme-body hover:border-emerald-500 transition-all">Konservasi NKT</button>
+                        <button data-filter="partisipatif" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-emerald-500/30 theme-body hover:border-emerald-500 transition-all">Partisipatif</button>
                     </div>
                 </div>
 
                 <!-- Grid Kartu Peta -->
                 <div id="map-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-                    <!-- Kartu Proyek dirender otomatis via JavaScript -->
+                    <!-- Dirender otomatis via JavaScript -->
                 </div>
             </div>
         </section>
 
-        <!-- ==================== SECTION 4: MENGAPA DATA SPASIAL PENTING ==================== -->
-        <section id="dampak" class="py-24 bg-[#f8faf9] topo-bg-light">
+        <!-- ==================== SECTION 6: DAMPAK SPASIAL ==================== -->
+        <section id="dampak" class="py-24 theme-surface border-y border-emerald-500/10">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-2xl mx-auto mb-16 reveal">
-                    <span class="text-xs font-bold tracking-widest uppercase text-emerald-600">Dampak Nyata</span>
-                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-forest-900 mt-3">
+                    <span class="text-xs font-bold tracking-widest uppercase text-emerald-500">Dampak Nyata</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl theme-heading mt-3">
                         Tanpa Pemetaan vs. Terpetakan Rapi.
                     </h2>
-                    <p class="text-slate-600 mt-4">
+                    <p class="theme-body mt-4">
                         Setiap batas wilayah yang jelas dan terverifikasi mencegah konflik lahan sekaligus melindungi ekosistem bernilai tinggi.
                     </p>
                 </div>
@@ -365,19 +878,19 @@
                 <!-- Kartu Perbandingan Side-by-Side -->
                 <div class="grid md:grid-cols-2 gap-6 lg:gap-8 mb-16">
                     <!-- Tanpa Pemetaan -->
-                    <div class="reveal rounded-3xl bg-white border border-red-200/80 p-8 shadow-sm relative overflow-hidden">
+                    <div class="reveal rounded-3xl theme-card p-8 relative overflow-hidden border-red-500/25">
                         <div class="flex items-center gap-3 mb-6">
-                            <span class="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center">
+                            <span class="w-10 h-10 rounded-xl bg-red-500/15 text-red-500 flex items-center justify-center">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
                                 </svg>
                             </span>
                             <div>
-                                <h3 class="font-display font-bold text-lg text-slate-900">Tanpa Pemetaan</h3>
-                                <p class="text-xs text-red-600 font-medium">Risiko Tinggi & Data Tidak Terstruktur</p>
+                                <h3 class="font-display font-bold text-lg theme-heading">Tanpa Pemetaan</h3>
+                                <p class="text-xs text-red-500 font-medium">Risiko Tinggi &amp; Data Tidak Terstruktur</p>
                             </div>
                         </div>
-                        <ul class="space-y-3.5 text-sm text-slate-600">
+                        <ul class="space-y-3.5 text-sm theme-body">
                             <li class="flex items-start gap-3">
                                 <span class="text-red-500 font-bold mt-0.5">✕</span>
                                 <span>Batas wilayah dan fungsi hutan tumpang tindih serta tidak jelas.</span>
@@ -394,7 +907,7 @@
                     </div>
 
                     <!-- Terpetakan Rapi -->
-                    <div class="reveal rounded-3xl bg-forest-900 border border-emerald-500/40 p-8 shadow-xl relative overflow-hidden text-white">
+                    <div class="reveal rounded-3xl bg-gradient-to-br from-forest-800 to-forest-950 border border-emerald-500/40 p-8 shadow-xl relative overflow-hidden text-white">
                         <div class="flex items-center gap-3 mb-6">
                             <span class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -403,7 +916,7 @@
                             </span>
                             <div>
                                 <h3 class="font-display font-bold text-lg text-white">Terpetakan Rapi dengan KGS Spatial</h3>
-                                <p class="text-xs text-emerald-400 font-medium">Terverifikasi, Akurat, & Transparan</p>
+                                <p class="text-xs text-emerald-400 font-medium">Terverifikasi, Akurat, &amp; Transparan</p>
                             </div>
                         </div>
                         <ul class="space-y-3.5 text-sm text-slate-200">
@@ -425,66 +938,66 @@
 
                 <!-- Statistik Counter -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 reveal">
-                    <div class="bg-white rounded-2xl p-6 text-center border border-slate-200/80 shadow-sm">
-                        <div class="font-display font-extrabold text-3xl sm:text-4xl text-forest-900">
+                    <div class="theme-card rounded-2xl p-6 text-center">
+                        <div class="font-display font-extrabold text-3xl sm:text-4xl theme-heading">
                             <span class="counter" data-target="12500">0</span>+
                         </div>
-                        <p class="text-xs sm:text-sm text-slate-500 font-medium mt-1">Hektare Area Terpetakan</p>
+                        <p class="text-xs sm:text-sm theme-muted font-medium mt-1">Hektare Area Terpetakan</p>
                     </div>
-                    <div class="bg-white rounded-2xl p-6 text-center border border-slate-200/80 shadow-sm">
-                        <div class="font-display font-extrabold text-3xl sm:text-4xl text-forest-900">
+                    <div class="theme-card rounded-2xl p-6 text-center">
+                        <div class="font-display font-extrabold text-3xl sm:text-4xl theme-heading">
                             <span class="counter" data-target="28">0</span>+
                         </div>
-                        <p class="text-xs sm:text-sm text-slate-500 font-medium mt-1">Proyek Konservasi & GIS</p>
+                        <p class="text-xs sm:text-sm theme-muted font-medium mt-1">Proyek Konservasi &amp; GIS</p>
                     </div>
-                    <div class="bg-white rounded-2xl p-6 text-center border border-slate-200/80 shadow-sm">
-                        <div class="font-display font-extrabold text-3xl sm:text-4xl text-emerald-600">
+                    <div class="theme-card rounded-2xl p-6 text-center">
+                        <div class="font-display font-extrabold text-3xl sm:text-4xl text-emerald-500">
                             <span class="counter" data-target="98">0</span>%
                         </div>
-                        <p class="text-xs sm:text-sm text-slate-500 font-medium mt-1">Akurasi Validasi Koordinat</p>
+                        <p class="text-xs sm:text-sm theme-muted font-medium mt-1">Akurasi Validasi Koordinat</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ==================== SECTION 5: KOLABORASI & KONTAK ==================== -->
-        <section id="kontak" class="py-24 bg-forest-950 topo-bg relative overflow-hidden">
+        <!-- ==================== SECTION 7: KOLABORASI & KONTAK ==================== -->
+        <section id="kontak" class="py-24 topo-bg relative overflow-hidden">
             <div class="absolute inset-0 spatial-grid pointer-events-none opacity-60"></div>
 
             <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid lg:grid-cols-12 gap-12 items-start">
                     <!-- Informasi Kolaborasi -->
                     <div class="lg:col-span-5 space-y-6 reveal">
-                        <span class="text-xs font-bold tracking-widest uppercase text-emerald-400">Kolaborasi & Kontak</span>
-                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white leading-tight">
+                        <span class="text-xs font-bold tracking-widest uppercase text-emerald-500">Kolaborasi &amp; Kontak</span>
+                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl theme-heading leading-tight">
                             Punya Area Hijau yang Butuh Dipetakan?
                         </h2>
-                        <p class="text-slate-300 leading-relaxed">
+                        <p class="theme-body leading-relaxed">
                             Mari diskusikan kebutuhan pemetaan, analisis NKT/SKT, atau pengembangan sistem WebGIS bersama tim KGS Spatial.
                         </p>
 
-                        <div class="space-y-4 pt-4">
-                            <a href="https://instagram.com/kgs.spatial" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-2xl bg-forest-900/70 border border-white/10 hover:border-emerald-400/50 transition-all group">
-                                <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
+                        <div class="space-y-4 pt-2">
+                            <a href="https://instagram.com/kgs.spatial" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-2xl theme-card theme-card-hover group">
+                                <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center">
                                     <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                                         <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
                                     </svg>
                                 </div>
                                 <div>
-                                    <p class="text-xs text-slate-400">Instagram</p>
-                                    <p class="text-sm font-semibold text-white group-hover:text-emerald-400 transition-colors">@kgs.spatial</p>
+                                    <p class="text-xs theme-muted">Instagram</p>
+                                    <p class="text-sm font-semibold theme-heading group-hover:text-emerald-500 transition-colors">@kgs.spatial</p>
                                 </div>
                             </a>
 
-                            <a href="https://github.com/pirangskuy/KGS-SPATIAL" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-2xl bg-forest-900/70 border border-white/10 hover:border-emerald-400/50 transition-all group">
-                                <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
+                            <a href="https://github.com/pirangskuy/KGS-SPATIAL" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-2xl theme-card theme-card-hover group">
+                                <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center">
                                     <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                                         <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
                                     </svg>
                                 </div>
                                 <div>
-                                    <p class="text-xs text-slate-400">GitHub Repository</p>
-                                    <p class="text-sm font-semibold text-white group-hover:text-emerald-400 transition-colors">pirangskuy/KGS-SPATIAL</p>
+                                    <p class="text-xs theme-muted">GitHub Repository</p>
+                                    <p class="text-sm font-semibold theme-heading group-hover:text-emerald-500 transition-colors">pirangskuy/KGS-SPATIAL</p>
                                 </div>
                             </a>
                         </div>
@@ -492,35 +1005,34 @@
 
                     <!-- Formulir Kontak -->
                     <div class="lg:col-span-7 reveal">
-                        <form id="contact-form" class="bg-forest-900/80 backdrop-blur-xl rounded-3xl p-8 border border-white/10 shadow-2xl space-y-5">
+                        <form id="contact-form" class="theme-card backdrop-blur-xl rounded-3xl p-8 space-y-5">
                             <div class="grid sm:grid-cols-2 gap-5">
                                 <div>
-                                    <label for="nama" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Nama Lengkap</label>
+                                    <label for="nama" class="block text-xs font-semibold theme-muted uppercase tracking-wider mb-2">Nama Lengkap</label>
                                     <input type="text" id="nama" required placeholder="Contoh: Budi Santoso"
-                                        class="w-full px-4 py-3 rounded-xl bg-forest-950/80 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-emerald-400 transition-colors">
+                                        class="w-full px-4 py-3 rounded-xl theme-input text-sm">
                                 </div>
                                 <div>
-                                    <label for="email" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Email / Instansi</label>
+                                    <label for="email" class="block text-xs font-semibold theme-muted uppercase tracking-wider mb-2">Email / Instansi</label>
                                     <input type="email" id="email" required placeholder="nama@instansi.org"
-                                        class="w-full px-4 py-3 rounded-xl bg-forest-950/80 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-emerald-400 transition-colors">
+                                        class="w-full px-4 py-3 rounded-xl theme-input text-sm">
                                 </div>
                             </div>
 
                             <div>
-                                <label for="kebutuhan" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Kebutuhan Proyek</label>
-                                <select id="kebutuhan"
-                                    class="w-full px-4 py-3 rounded-xl bg-forest-950/80 border border-white/10 text-white text-sm focus:outline-none focus:border-emerald-400 transition-colors">
-                                    <option value="Pemetaan & Survei Lapangan">Pemetaan & Survei Lapangan (GIS)</option>
-                                    <option value="Analisis NKT/HCV & SKT/HCS">Analisis NKT/HCV & SKT/HCS</option>
-                                    <option value="WebGIS & Remote Sensing">WebGIS & Remote Sensing</option>
+                                <label for="kebutuhan" class="block text-xs font-semibold theme-muted uppercase tracking-wider mb-2">Kebutuhan Proyek</label>
+                                <select id="kebutuhan" class="w-full px-4 py-3 rounded-xl theme-input text-sm">
+                                    <option value="Pemetaan & Survei Lapangan">Pemetaan &amp; Survei Lapangan (GIS)</option>
+                                    <option value="Analisis NKT/HCV & SKT/HCS">Analisis NKT/HCV &amp; SKT/HCS</option>
+                                    <option value="WebGIS & Remote Sensing">WebGIS &amp; Remote Sensing</option>
                                     <option value="Pemetaan Partisipatif">Pemetaan Partisipatif Komunitas</option>
                                 </select>
                             </div>
 
                             <div>
-                                <label for="pesan" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Pesan Singkat</label>
+                                <label for="pesan" class="block text-xs font-semibold theme-muted uppercase tracking-wider mb-2">Pesan Singkat</label>
                                 <textarea id="pesan" rows="4" required placeholder="Ceritakan lokasi atau tujuan pemetaan Anda..."
-                                    class="w-full px-4 py-3 rounded-xl bg-forest-950/80 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-emerald-400 transition-colors resize-none"></textarea>
+                                    class="w-full px-4 py-3 rounded-xl theme-input text-sm resize-none"></textarea>
                             </div>
 
                             <button type="submit" class="w-full py-4 rounded-xl font-semibold bg-emerald-500 text-forest-950 hover:bg-emerald-400 transition-all shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2">
@@ -537,44 +1049,44 @@
     </main>
 
     <!-- ==================== FOOTER ==================== -->
-    <footer class="bg-[#06100a] border-t border-white/5 py-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-            <p>© 2026 <span class="text-white font-semibold">KGS Spatial</span> by pirangskuy. Seluruh hak cipta dilindungi.</p>
-            <p class="font-mono text-emerald-500/80">Everything happens somewhere.</p>
+    <footer class="theme-surface border-t border-emerald-500/10 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs theme-muted">
+            <p>© 2026 <span class="theme-heading font-semibold">KGS Spatial</span> by pirangskuy. Seluruh hak cipta dilindungi.</p>
+            <p class="font-mono text-emerald-500">Everything happens somewhere.</p>
         </div>
     </footer>
 
     <!-- ==================== MODAL DETAIL PROYEK PETA ==================== -->
-    <div id="map-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-forest-950/80 backdrop-blur-sm">
-        <div class="bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-slate-200 animate-[fadeIn_0.2s_ease-out]">
+    <div id="map-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="theme-card rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl">
             <div id="modal-visual" class="h-52 bg-forest-950 relative overflow-hidden"></div>
             <div class="p-6 sm:p-8">
                 <div class="flex items-start justify-between gap-4">
                     <div>
-                        <span id="modal-category" class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold uppercase tracking-wider mb-2"></span>
-                        <h3 id="modal-title" class="font-display font-bold text-2xl text-forest-900"></h3>
+                        <span id="modal-category" class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-500 text-[11px] font-bold uppercase tracking-wider mb-2"></span>
+                        <h3 id="modal-title" class="font-display font-bold text-2xl theme-heading"></h3>
                     </div>
-                    <button id="close-modal" aria-label="Tutup Modal" class="p-2 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors">
+                    <button id="close-modal" aria-label="Tutup Modal" class="p-2 rounded-full bg-emerald-500/10 theme-heading hover:bg-emerald-500/20 transition-colors">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                         </svg>
                     </button>
                 </div>
 
-                <p id="modal-desc" class="text-slate-600 text-sm leading-relaxed mt-4"></p>
+                <p id="modal-desc" class="theme-body text-sm leading-relaxed mt-4"></p>
 
-                <div class="grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-slate-100">
+                <div class="grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-emerald-500/15">
                     <div>
-                        <p class="text-[11px] text-slate-400 uppercase font-semibold">Luas Area</p>
-                        <p id="modal-area" class="text-sm font-bold text-forest-900 mt-0.5"></p>
+                        <p class="text-[11px] theme-muted uppercase font-semibold">Luas Area</p>
+                        <p id="modal-area" class="text-sm font-bold theme-heading mt-0.5"></p>
                     </div>
                     <div>
-                        <p class="text-[11px] text-slate-400 uppercase font-semibold">Koordinat</p>
-                        <p id="modal-coord" class="text-xs font-mono font-semibold text-emerald-700 mt-1"></p>
+                        <p class="text-[11px] theme-muted uppercase font-semibold">Koordinat</p>
+                        <p id="modal-coord" class="text-xs font-mono font-semibold text-emerald-500 mt-1"></p>
                     </div>
                     <div>
-                        <p class="text-[11px] text-slate-400 uppercase font-semibold">Dampak</p>
-                        <p id="modal-impact" class="text-sm font-bold text-forest-900 mt-0.5"></p>
+                        <p class="text-[11px] theme-muted uppercase font-semibold">Dampak</p>
+                        <p id="modal-impact" class="text-sm font-bold theme-heading mt-0.5"></p>
                     </div>
                 </div>
             </div>
@@ -596,7 +1108,224 @@
 
     <!-- ==================== JAVASCRIPT ==================== -->
     <script>
-        // Data Proyek Peta Dummy dengan Visual SVG Kustom
+        /* =========================================================================
+           1. INTERACTIVE PULL-STRING LAMP (TALI LAMPU) THEME TOGGLE
+           ========================================================================= */
+        const htmlEl = document.documentElement;
+        const cordHandle = document.getElementById('lamp-cord-handle');
+        const cordLine = document.getElementById('lamp-string-line');
+        const lampHint = document.getElementById('lamp-hint');
+
+        let isDraggingCord = false;
+        let startY = 0;
+        let currentPull = 0;
+        const PULL_THRESHOLD = 32;
+        const MAX_PULL = 58;
+
+        // Suara klik sakelar mekanik halus via Web Audio API
+        function playSwitchClick() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(520, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(140, ctx.currentTime + 0.045);
+                gain.gain.setValueAtTime(0.08, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.05);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.055);
+            } catch (e) { /* Abaikan jika browser memblokir audio */ }
+        }
+
+        function toggleTheme() {
+            const nextTheme = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            htmlEl.setAttribute('data-theme', nextTheme);
+            if (lampHint) {
+                lampHint.textContent = nextTheme === 'dark'
+                    ? 'Tarik untuk Mode Terang'
+                    : 'Tarik untuk Mode Gelap';
+            }
+            playSwitchClick();
+        }
+
+        cordHandle.addEventListener('pointerdown', (e) => {
+            isDraggingCord = true;
+            startY = e.clientY;
+            currentPull = 0;
+            cordHandle.classList.add('dragging');
+            cordHandle.setPointerCapture(e.pointerId);
+        });
+
+        cordHandle.addEventListener('pointermove', (e) => {
+            if (!isDraggingCord) return;
+            const deltaY = Math.max(0, Math.min(MAX_PULL, e.clientY - startY));
+            currentPull = deltaY;
+            cordHandle.style.transform = `translateY(${deltaY}px)`;
+            cordLine.style.height = `${56 + deltaY * 0.45}px`;
+        });
+
+        function finishCordPull() {
+            if (!isDraggingCord) return;
+            isDraggingCord = false;
+            cordHandle.classList.remove('dragging');
+
+            if (currentPull >= PULL_THRESHOLD) {
+                toggleTheme();
+            } else if (currentPull < 6) {
+                // Klik / Tap cepat: mainkan animasi tarik-turun lalu pantul
+                cordHandle.style.transform = 'translateY(34px)';
+                setTimeout(() => {
+                    cordHandle.style.transform = 'translateY(0px)';
+                    toggleTheme();
+                }, 130);
+                cordLine.style.height = '56px';
+                return;
+            }
+
+            cordHandle.style.transform = 'translateY(0px)';
+            cordLine.style.height = '56px';
+        }
+
+        cordHandle.addEventListener('pointerup', finishCordPull);
+        cordHandle.addEventListener('pointercancel', finishCordPull);
+        cordHandle.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                toggleTheme();
+            }
+        });
+
+        /* =========================================================================
+           2. 3D CURSOR-FOLLOWING TILT CARD (E-BOOK THUMBNAIL)
+           ========================================================================= */
+        const tiltCard = document.getElementById('ebook-tilt-card');
+        const tiltGlare = document.getElementById('ebook-glare');
+
+        if (tiltCard) {
+            tiltCard.addEventListener('mouseenter', () => {
+                tiltCard.classList.add('tilting');
+                if (tiltGlare) tiltGlare.style.opacity = '1';
+            });
+
+            tiltCard.addEventListener('mousemove', (e) => {
+                const rect = tiltCard.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+
+                const rotateY = ((x - centerX) / centerX) * 14;
+                const rotateX = -((y - centerY) / centerY) * 14;
+
+                tiltCard.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.03, 1.03, 1.03)`;
+
+                if (tiltGlare) {
+                    const glareX = (x / rect.width) * 100;
+                    const glareY = (y / rect.height) * 100;
+                    tiltGlare.style.background = `radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255,255,255,0.32) 0%, rgba(52,211,153,0.14) 30%, transparent 65%)`;
+                }
+            });
+
+            tiltCard.addEventListener('mouseleave', () => {
+                tiltCard.classList.remove('tilting');
+                tiltCard.style.transform = 'rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+                if (tiltGlare) tiltGlare.style.opacity = '0';
+            });
+        }
+
+        /* =========================================================================
+           3. SCROLL-DRIVEN SVG FOLLOW-PATH (ALUR PENDATAAN SKT & NKT)
+           ========================================================================= */
+        const pathContainer = document.getElementById('follow-path-container');
+        const desktopPath = document.getElementById('desktop-progress-path');
+        const desktopTracker = document.getElementById('desktop-tracker');
+        const mobilePath = document.getElementById('mobile-progress-path');
+        const mobileTracker = document.getElementById('mobile-tracker');
+        const stepCards = document.querySelectorAll('.path-step-card');
+        const stepPills = document.querySelectorAll('.step-pill');
+        const stepEls = document.querySelectorAll('.path-step');
+
+        const desktopLen = desktopPath ? desktopPath.getTotalLength() : 0;
+        const mobileLen = mobilePath ? mobilePath.getTotalLength() : 0;
+
+        if (desktopPath) {
+            desktopPath.style.strokeDasharray = desktopLen;
+            desktopPath.style.strokeDashoffset = desktopLen;
+        }
+        if (mobilePath) {
+            mobilePath.style.strokeDasharray = mobileLen;
+            mobilePath.style.strokeDashoffset = mobileLen;
+        }
+
+        let ticking = false;
+        function updateFollowPath() {
+            if (!pathContainer) return;
+            const rect = pathContainer.getBoundingClientRect();
+            const windowH = window.innerHeight;
+
+            // Hitung progres scroll (0 hingga 1) saat melewati container
+            const startPoint = windowH * 0.65;
+            const totalScrollable = rect.height;
+            let progress = (startPoint - rect.top) / totalScrollable;
+            progress = Math.max(0, Math.min(1, progress));
+
+            // Update Desktop SVG
+            if (desktopPath && desktopTracker) {
+                desktopPath.style.strokeDashoffset = desktopLen * (1 - progress);
+                const pt = desktopPath.getPointAtLength(desktopLen * progress);
+                desktopTracker.setAttribute('transform', `translate(${pt.x}, ${pt.y})`);
+            }
+
+            // Update Mobile SVG
+            if (mobilePath && mobileTracker) {
+                mobilePath.style.strokeDashoffset = mobileLen * (1 - progress);
+                const ptM = mobilePath.getPointAtLength(mobileLen * progress);
+                mobileTracker.setAttribute('transform', `translate(${ptM.x}, ${ptM.y})`);
+            }
+
+            // Highlight Milestone & Pill Aktif
+            const activeIndex = Math.min(stepCards.length - 1, Math.floor(progress * stepCards.length));
+            stepCards.forEach((card, idx) => {
+                if (idx <= activeIndex) {
+                    card.classList.add('step-active');
+                } else {
+                    card.classList.remove('step-active');
+                }
+            });
+            stepPills.forEach((pill, idx) => {
+                pill.classList.toggle('pill-active', idx === activeIndex);
+            });
+
+            ticking = false;
+        }
+
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                window.requestAnimationFrame(updateFollowPath);
+                ticking = true;
+            }
+        }, { passive: true });
+        window.addEventListener('resize', updateFollowPath);
+        updateFollowPath();
+
+        // Klik Pill untuk Scroll Halus ke Tahap Tertentu
+        stepPills.forEach(pill => {
+            pill.addEventListener('click', () => {
+                const idx = +pill.dataset.targetStep;
+                if (stepEls[idx]) {
+                    stepEls[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            });
+        });
+
+        /* =========================================================================
+           4. SHOWCASE PETA INTERAKTIF & MODAL
+           ========================================================================= */
         const mapProjects = [
             {
                 id: 1,
@@ -608,7 +1337,7 @@
                 impact: "Deteksi Dini Deforestasi",
                 desc: "Klasifikasi tutupan lahan multi-temporal berbasis citra satelit resolusi menengah untuk memantau perubahan vegetasi dan kelembapan area gambut secara berkala.",
                 svg: `<svg class="w-full h-full" viewBox="0 0 400 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect width="400" height="220" fill="#0d2818"/>
+                    <rect width="400" height="220" fill="#0a1f13"/>
                     <path d="M0 55H400M0 110H400M0 165H400M100 0V220M200 0V220M300 0V220" stroke="#34d399" stroke-opacity="0.1"/>
                     <path d="M40 40L150 25L210 95L135 170L30 140Z" fill="#10b981" fill-opacity="0.45" stroke="#34d399" stroke-width="2"/>
                     <path d="M210 95L330 45L375 130L270 190L135 170Z" fill="#059669" fill-opacity="0.35" stroke="#6ee7b7" stroke-width="1.5" stroke-dasharray="5 3"/>
@@ -627,7 +1356,7 @@
                 impact: "Perlindungan Habitat",
                 desc: "Pemetaan area bernilai konservasi tinggi (NKT 1–4) guna menjaga konektivitas koridor satwa dilindungi dan daerah tangkapan air bersih.",
                 svg: `<svg class="w-full h-full" viewBox="0 0 400 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect width="400" height="220" fill="#091f13"/>
+                    <rect width="400" height="220" fill="#07190f"/>
                     <ellipse cx="140" cy="110" rx="90" ry="65" stroke="#34d399" stroke-opacity="0.25" stroke-width="1.5"/>
                     <ellipse cx="140" cy="110" rx="58" ry="40" fill="#10b981" fill-opacity="0.3" stroke="#34d399" stroke-width="2"/>
                     <ellipse cx="290" cy="110" rx="68" ry="45" fill="#0d9488" fill-opacity="0.25" stroke="#2dd4bf" stroke-width="2"/>
@@ -647,7 +1376,7 @@
                 impact: "Kepastian Ruang Kelola",
                 desc: "Kolaborasi bersama masyarakat lokal untuk mendokumentasikan batas adat, sumber air desa, dan zona pemanfaatan tradisional menggunakan GPS & Mobile GIS.",
                 svg: `<svg class="w-full h-full" viewBox="0 0 400 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect width="400" height="220" fill="#102a1d"/>
+                    <rect width="400" height="220" fill="#0c2418"/>
                     <path d="M0 70C100 50 190 95 280 65C340 45 380 60 400 55" stroke="#34d399" stroke-opacity="0.2" stroke-width="1.5"/>
                     <path d="M85 45L195 35L265 110L215 175L95 155L60 95Z" fill="#22c55e" fill-opacity="0.28" stroke="#86efac" stroke-width="2.2"/>
                     <path d="M265 110L340 90L355 155L280 185L215 175Z" fill="#f59e0b" fill-opacity="0.22" stroke="#fcd34d" stroke-width="1.8"/>
@@ -658,28 +1387,27 @@
             }
         ];
 
-        // Render Kartu Showcase Peta
         const mapGrid = document.getElementById('map-grid');
         function renderMaps(filter = 'all') {
             const filtered = filter === 'all' ? mapProjects : mapProjects.filter(p => p.category === filter);
             mapGrid.innerHTML = filtered.map(project => `
-                <article onclick="openModal(${project.id})" class="cursor-pointer group bg-[#f8faf9] rounded-3xl overflow-hidden border border-slate-200/80 hover:border-emerald-500/50 hover:shadow-xl transition-all duration-300 flex flex-col">
+                <article onclick="openModal(${project.id})" class="cursor-pointer group theme-card theme-card-hover rounded-3xl overflow-hidden flex flex-col">
                     <div class="h-48 relative overflow-hidden bg-forest-950">
                         <div class="w-full h-full group-hover:scale-105 transition-transform duration-500">
                             ${project.svg}
                         </div>
-                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-forest-950/80 backdrop-blur-sm border border-white/10 text-[11px] font-semibold text-emerald-400">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-forest-950/85 backdrop-blur-sm border border-white/10 text-[11px] font-semibold text-emerald-400">
                             ${project.label}
                         </span>
                     </div>
                     <div class="p-6 flex-1 flex flex-col justify-between">
                         <div>
-                            <h3 class="font-display font-bold text-lg text-forest-900 group-hover:text-emerald-700 transition-colors">${project.title}</h3>
-                            <p class="text-slate-600 text-sm mt-2 line-clamp-2">${project.desc}</p>
+                            <h3 class="font-display font-bold text-lg theme-heading group-hover:text-emerald-500 transition-colors">${project.title}</h3>
+                            <p class="theme-body text-sm mt-2 line-clamp-2">${project.desc}</p>
                         </div>
-                        <div class="flex items-center justify-between pt-4 mt-5 border-t border-slate-200/60 text-xs">
-                            <span class="font-semibold text-slate-700">Luas: ${project.area}</span>
-                            <span class="text-emerald-600 font-semibold group-hover:translate-x-1 transition-transform">Lihat Detail →</span>
+                        <div class="flex items-center justify-between pt-4 mt-5 border-t border-emerald-500/15 text-xs">
+                            <span class="font-semibold theme-muted">Luas: ${project.area}</span>
+                            <span class="text-emerald-500 font-semibold group-hover:translate-x-1 transition-transform">Lihat Detail →</span>
                         </div>
                     </div>
                 </article>
@@ -687,7 +1415,6 @@
         }
         renderMaps();
 
-        // Filter Tombol
         document.querySelectorAll('.filter-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
@@ -696,9 +1423,8 @@
             });
         });
 
-        // Modal Detail Proyek
         const modal = document.getElementById('map-modal');
-        function openModal(id) {
+        window.openModal = function(id) {
             const p = mapProjects.find(item => item.id === id);
             if (!p) return;
             document.getElementById('modal-visual').innerHTML = p.svg;
@@ -710,7 +1436,7 @@
             document.getElementById('modal-impact').textContent = p.impact;
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-        }
+        };
         function closeModal() {
             modal.classList.add('hidden');
             modal.classList.remove('flex');
@@ -718,25 +1444,21 @@
         document.getElementById('close-modal').addEventListener('click', closeModal);
         modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
 
-        // Mobile Menu Toggle
+        /* =========================================================================
+           5. MOBILE MENU, SCROLL REVEAL, COUNTERS & FORM TOAST
+           ========================================================================= */
         const mobileBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
-        mobileBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
+        mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
         document.querySelectorAll('.mobile-link').forEach(link => {
             link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
         });
 
-        // Scroll Reveal & Animated Counter via IntersectionObserver
         const revealObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                }
+                if (entry.isIntersecting) entry.target.classList.add('active');
             });
         }, { threshold: 0.12 });
-
         document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
         let countersStarted = false;
@@ -746,9 +1468,7 @@
                     countersStarted = true;
                     document.querySelectorAll('.counter').forEach(counter => {
                         const target = +counter.dataset.target;
-                        const duration = 1500;
-                        const stepTime = 20;
-                        const steps = duration / stepTime;
+                        const steps = 60;
                         const increment = target / steps;
                         let current = 0;
                         const timer = setInterval(() => {
@@ -759,7 +1479,7 @@
                             } else {
                                 counter.textContent = Math.floor(current).toLocaleString('id-ID');
                             }
-                        }, stepTime);
+                        }, 22);
                     });
                 }
             });
@@ -768,7 +1488,6 @@
         const statsEl = document.querySelector('.counter')?.closest('.grid');
         if (statsEl) counterObserver.observe(statsEl);
 
-        // Validasi Formulir & Toast Notifikasi
         const contactForm = document.getElementById('contact-form');
         const toast = document.getElementById('toast');
         contactForm.addEventListener('submit', (e) => {
